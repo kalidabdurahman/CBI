@@ -146,10 +146,10 @@ body {
   padding: 0 20px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  line-height: 1;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: clamp(1.1875rem, 1.4vw, 1.3125rem);
+  line-height: 1.15;
+  font-weight: 400;
   text-decoration: none;
   cursor: pointer;
   transition:

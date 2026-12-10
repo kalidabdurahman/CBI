@@ -65,6 +65,10 @@
     return Math.max(...cartItems.map(getCartItemLeadTimeDays));
   }
 
+  function cartRequiresDelivery() {
+    return cartItems.some(item => sizeRequiresDelivery(item.details?.size));
+  }
+
   function buildCartPlainTextSummary() {
     if (!cartItems.length) return "";
 
@@ -137,6 +141,9 @@
         </div>
       </div>
     `).join("");
+
+    document.getElementById("cartDeliveryNotice").hidden = !cartRequiresDelivery();
+    document.dispatchEvent(new Event("ordercartchange"));
   }
 
   function addOrUpdateCartItem(item) {
@@ -282,6 +289,7 @@
   window.loadCartItemForEdit = loadCartItemForEdit;
   window.loadCartFromStorage = loadCartFromStorage;
   window.clearOrderCart = clearOrderCart;
+  window.cartRequiresDelivery = cartRequiresDelivery;
   window.getCartRequiredLeadTimeDays = getCartRequiredLeadTimeDays;
   window.buildCartPlainTextSummary = buildCartPlainTextSummary;
   window.cartItemJsonForSubmit = cartItemJsonForSubmit;

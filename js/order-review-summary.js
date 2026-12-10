@@ -3,6 +3,7 @@ function generateReviewSummary() {
   const summaryDiv = document.getElementById("orderReviewSummary");
   const formData = new FormData(document.getElementById("orderForm"));
   const orderCategory = formData.get("orderCategory");
+  const isDelivery = formData.get("deliveryOption") === "delivery";
   const cartItems = window.getOrderCartItems();
 
   const row = (label, value) => {
@@ -11,8 +12,6 @@ function generateReviewSummary() {
   };
 
   if (cartItems.length) {
-    const formData = new FormData(document.getElementById("orderForm"));
-
     const cartHtml = `
       <div class="review-summary-section">
         <h4>Cart Items</h4>
@@ -48,15 +47,15 @@ function generateReviewSummary() {
 
     const contactDetailsHtml = `
       <div class="review-summary-section">
-        <h4>Contact & Pickup Details</h4>
+        <h4>Contact & ${isDelivery ? "Delivery" : "Pickup"} Details</h4>
         <ul>
           ${row("First Name", formData.get("firstName"))}
           ${row("Last Name", formData.get("lastName"))}
           ${row("Phone Number", formData.get("phoneNumber"))}
           ${row("Email", formData.get("email"))}
           ${row("Delivery Option", formData.get("deliveryOption"))}
-          ${formData.get("deliveryOption") === "delivery" ? row("Delivery Address", formData.get("deliveryLocation")) : ""}
-          ${row("Pickup Date", formData.get("pickupDate"))}
+          ${isDelivery ? row("Delivery Address", formData.get("deliveryLocation")) : ""}
+          ${row(isDelivery ? "Delivery Date" : "Pickup Date", formData.get("pickupDate"))}
           ${row("Payment Type", formData.get("paymentType"))}
           ${row("Occasion", formData.get("occasion"))}
           ${row("Referral Source", formData.get("referralSource"))}
@@ -210,15 +209,15 @@ else if (orderCategory === "dessert") {
 
   const contactDetailsHtml = `
     <div class="review-summary-section">
-      <h4>Contact & Pickup Details</h4>
+      <h4>Contact & ${isDelivery ? "Delivery" : "Pickup"} Details</h4>
       <ul>
         ${row("First Name", formData.get("firstName"))}
         ${row("Last Name", formData.get("lastName"))}
         ${row("Phone Number", formData.get("phoneNumber"))}
         ${row("Email", formData.get("email"))}
         ${row("Delivery Option", formData.get("deliveryOption"))}
-        ${formData.get("deliveryOption") === "delivery" ? row("Delivery Address", formData.get("deliveryLocation")) : ""}
-        ${row("Pickup Date", formData.get("pickupDate"))}
+        ${isDelivery ? row("Delivery Address", formData.get("deliveryLocation")) : ""}
+        ${row(isDelivery ? "Delivery Date" : "Pickup Date", formData.get("pickupDate"))}
         ${row("Payment Type", formData.get("paymentType"))}
         ${row("Occasion", formData.get("occasion"))}
         ${row("Referral Source", formData.get("referralSource"))}

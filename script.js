@@ -231,17 +231,18 @@ document.querySelector('#confirmationMessage a').addEventListener('click', funct
     const deliveryLocationField = document.getElementById("deliveryLocation");
 
     const pickupOption = deliveryOptionField.querySelector('option[value="pickup"]');
+    const deliveryChoice = document.getElementById("deliveryChoice");
     const deliveryOnlyNote = document.getElementById("deliveryOnlyNote");
 
     function syncDeliveryOptions() {
-      const cart = window.getOrderCartItems();
-      const deliveryOnly = cart.length
-        ? cart.some(item => item.orderCategory === "custom_cake" && sizeRequiresDelivery(item.details?.size))
+      const deliveryOnly = window.hasOrderCartItems()
+        ? window.cartRequiresDelivery()
         : document.getElementById("orderCategory").value === "custom_cake"
           && sizeRequiresDelivery(document.getElementById("size").value);
 
       pickupOption.hidden = deliveryOnly;
       pickupOption.disabled = deliveryOnly;
+      deliveryChoice.hidden = deliveryOnly;
       deliveryOnlyNote.hidden = !deliveryOnly;
       if (deliveryOnly) deliveryOptionField.value = "delivery";
       syncDeliveryLocationField();
@@ -259,8 +260,9 @@ document.querySelector('#confirmationMessage a').addEventListener('click', funct
       }
     }
 
-    deliveryOptionField.addEventListener("change", syncDeliveryLocationField);
-    syncDeliveryLocationField();
+    deliveryOptionField.addEventListener("change", syncDeliveryOptions);
+    document.addEventListener("ordercartchange", syncDeliveryOptions);
+    window.addEventListener("pageshow", syncDeliveryOptions);
 
     // Auto-set the minimum pickup date (6 days from today)
     const pickupDateField = document.getElementById("pickupDate");

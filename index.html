@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="css/modal.css?v=rectangle-cakes">
     <link rel="stylesheet" href="css/shared-transitions.css?v=atelier-phase2">
     <link rel="stylesheet" href="css/header-nav.css?v=atelier-phase2">
-    <link rel="stylesheet" href="css/home-late.css?v=atelier-press-links">
+    <link rel="stylesheet" href="css/home-late.css?v=hero-type">
     <link rel="stylesheet" href="css/header-nav-late.css?v=wedding-guide-revisions">
     <link rel="stylesheet" href="css/cart.css?v=atelier-phase2">
     <link rel="icon" href="images/logo.png" type="image/png">
@@ -360,7 +360,7 @@
                     <span class="button-text">Round Cakes</span>
                 </button>
                 <button class="cake-type-button" data-type="rectangle-cake" type="button" aria-controls="rectangle-cake" aria-expanded="false">
-                    <img src="images/menu/rectangle-cakes-editorial.jpg" alt="Ivory rectangle cake with piped swags and white flowers" width="1536" height="1024" loading="lazy" decoding="async">
+                    <img src="images/menu/rectangle-cakes-editorial.jpg?v=lavender" alt="Ivory rectangle cake with piped swags and lavender flowers" width="1536" height="1024" loading="lazy" decoding="async">
                     <div class="button-overlay"></div>
                     <span class="button-text">Rectangle Cakes</span>
                 </button>
@@ -410,7 +410,6 @@
         
             <div class="pricing-info" id="rectangle-cake">
                 <h3>Rectangle Cakes</h3>
-                <p>Pickup or delivery</p>
                 <ul id="rectanglePickupSizes"></ul>
                 <p>Delivery required</p>
                 <ul id="rectangleDeliverySizes"></ul>
@@ -1274,6 +1273,7 @@
                 <h3>Your Cart</h3>
                 <p id="cartEmptyMessage" class="small-note">Your cart is empty. Add an item to continue.</p>
                 <div id="cartItemsList"></div>
+                <p id="cartDeliveryNotice" class="small-note" hidden>Delivery is required for your entire order.</p>
 
                 <div class="cart-actions">
                     <button type="button" id="checkoutCartBtn" class="order-button" disabled>Checkout</button>
@@ -1309,16 +1309,17 @@
         
                 <!-- Pickup or Delivery -->
                 <div class="form-group form-group-wide">
-                    <label for="deliveryOption">Would you like your order picked up or delivered?<span class="required-asterisk">*</span> </label>
-                    <div id="deliveryInfo" class="delivery-info">
-                      Pickup location: North New Brighton — $3/mile if delivery <br>
-                  </div>
-                    <p id="deliveryOnlyNote" hidden>This order contains a cake that requires delivery.</p>
-                    <select id="deliveryOption" name="deliveryOption" aria-describedby="deliveryInfo deliveryOnlyNote" required>
-                        <option value="" disabled selected>Select an Option</option>
-                        <option value="pickup">Pick Up</option>
-                        <option value="delivery">Delivery</option>
-                    </select>
+                    <div id="deliveryChoice">
+                        <label for="deliveryOption">Would you like your order picked up or delivered?<span class="required-asterisk">*</span></label>
+                        <select id="deliveryOption" name="deliveryOption" aria-describedby="pickupInfo deliveryInfo" required>
+                            <option value="" disabled selected>Select an Option</option>
+                            <option value="pickup">Pick Up</option>
+                            <option value="delivery">Delivery</option>
+                        </select>
+                        <p id="pickupInfo" class="delivery-info">Pickup is in North New Brighton.</p>
+                    </div>
+                    <strong id="deliveryOnlyNote" hidden>Delivery is required for your entire order.</strong>
+                    <p id="deliveryInfo" class="delivery-info">Delivery is $3 per mile from North New Brighton.</p>
                 </div>
 
                 <div class="form-group form-group-wide" id="deliveryLocationGroup" hidden>
@@ -1564,7 +1565,7 @@
                         <li><a href="#order" class="nav-link" data-page="order">Order</a></li>
                         <li><a href="#reviews" class="nav-link" data-page="reviews">Reviews</a></li>
                         <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
-                        <li><a href="#orderModal" data-order-policies aria-haspopup="dialog" aria-controls="orderModal">Booking and order policies</a></li>
+                        <li><a href="#orderModal" data-order-policies aria-haspopup="dialog" aria-controls="orderModal">Policies</a></li>
                     </ul>
                 </nav>
 
@@ -1732,12 +1733,12 @@
     <script src="js/order-form-feedback.js?v=atelier-phase2"></script>
     <script src="js/order-tasting-ui.js?v=atelier-phase2"></script>
     <script src="js/order-panel-ui.js?v=atelier-phase2"></script>
-    <script src="js/order-cart.js?v=atelier-phase2"></script>
-    <script src="js/order-review-summary.js?v=delivery-location"></script>
+    <script src="js/order-cart.js?v=mixed-cart-delivery"></script>
+    <script src="js/order-review-summary.js?v=fulfillment-date"></script>
     <script src="js/order-image-preview.js?v=atelier-phase2"></script>
     <script src="js/order-image-submit.js?v=atelier-phase2"></script>
     <script src="js/order-submit.js?v=atelier-phase2"></script>
-    <script src="script.js?v=rectangle-cakes"></script>
+    <script src="script.js?v=mixed-cart-delivery"></script>
     <script src="js/header-ui.js?v=atelier-hero-correction"></script>
     
 
