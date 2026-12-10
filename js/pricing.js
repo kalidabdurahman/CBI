@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const pickupList = document.getElementById("rectanglePickupSizes");
+    const deliveryList = document.getElementById("rectangleDeliverySizes");
+    for (const [size, details] of Object.entries(rectangleSizes)) {
+        const row = document.createElement("li");
+        const price = document.createElement("span");
+        price.textContent = details.price;
+        row.append(`${size} (${details.serves})`, price);
+        (details.deliveryOnly ? deliveryList : pickupList).append(row);
+    }
+
     const buttons = Array.from(document.querySelectorAll('.cake-type-button'));
     const panels = Array.from(document.querySelectorAll('.pricing-info'));
 

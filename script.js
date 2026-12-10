@@ -28,47 +28,50 @@ document.querySelector('#confirmationMessage a').addEventListener('click', funct
     showStep(currentStep);
 });
 
-// ▼ open “Order Rules” modal when clicking the inline link ▼
-const showRulesLink = document.getElementById("showRulesLink");
-const orderModal    = document.getElementById("orderModal");
-const orderModalContent = orderModal.querySelector('.modal-content');
-let policiesBodyOverflow = "";
+  const orderModal = document.getElementById("orderModal");
+  const policyContent = orderModal.querySelector(".modal-content");
+  const policyClose = document.getElementById("agreeButton");
+  let policyOpener;
+  let previousOverflow;
+  let closeTimer;
 
-function closeOrderPolicies() {
-  orderModal.classList.remove("show");
-  orderModal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = policiesBodyOverflow;
+  document.querySelectorAll("[data-order-policies]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      clearTimeout(closeTimer);
+      policyOpener = link;
+      previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      orderModal.style.display = "flex";
+      orderModal.setAttribute("aria-hidden", "false");
+      orderModal.classList.add("show");
+      policyContent.scrollTop = 0;
+      policyContent.focus();
+    });
+  });
 
-  setTimeout(() => {
-    orderModal.style.display = "none";
-    showRulesLink.focus();
-  }, 300);
-}
-
-showRulesLink.addEventListener("click", e => {
-  e.preventDefault();
-  policiesBodyOverflow = document.body.style.overflow;
-  document.body.style.overflow = 'hidden';
-  orderModal.style.display = "flex";
-  orderModal.setAttribute('aria-hidden', 'false');
-  setTimeout(() => {
-    orderModal.classList.add("show");
-    orderModalContent.focus();
-  }, 10);
-});
-
-document.getElementById("agreeButton").addEventListener("click", closeOrderPolicies);
-
-orderModal.addEventListener('click', event => {
-  if (event.target === orderModal) closeOrderPolicies();
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && orderModal.classList.contains('show')) {
-    event.preventDefault();
-    closeOrderPolicies();
+  function closeOrderPolicies() {
+    orderModal.classList.remove("show");
+    document.body.style.overflow = previousOverflow;
+    policyOpener.focus({ preventScroll: true });
+    orderModal.setAttribute("aria-hidden", "true");
+    closeTimer = setTimeout(() => { orderModal.style.display = "none"; }, 300);
   }
-});
+
+  policyClose.addEventListener("click", closeOrderPolicies);
+  orderModal.addEventListener("click", event => {
+    if (event.target === orderModal && orderModal.classList.contains("show")) closeOrderPolicies();
+  });
+  orderModal.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeOrderPolicies();
+    } else if (event.key === "Tab") {
+      // The acknowledgment button is the only interactive control in this dialog.
+      event.preventDefault();
+      policyClose.focus();
+    }
+  });
     let currentStep = 0;
     window.getOrderCurrentStep = () => currentStep;
     const formSteps = document.querySelectorAll('.form-step');
@@ -137,6 +140,7 @@ document.addEventListener('keydown', event => {
         }
 
         if (step === 1) {
+          syncDeliveryOptions();
           renderContactStepEstimate();
         }
 
@@ -149,6 +153,7 @@ document.addEventListener('keydown', event => {
       nextBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           if (currentStep === 1) {
+            syncDeliveryOptions();
             const dateVal = document.getElementById("pickupDate").value;
             if (dateVal) {
               const blockedDateMessage = getBlockedPickupDateMessage(dateVal);
@@ -224,6 +229,23 @@ document.addEventListener('keydown', event => {
     const deliveryOptionField = document.getElementById("deliveryOption");
     const deliveryLocationGroup = document.getElementById("deliveryLocationGroup");
     const deliveryLocationField = document.getElementById("deliveryLocation");
+
+    const pickupOption = deliveryOptionField.querySelector('option[value="pickup"]');
+    const deliveryOnlyNote = document.getElementById("deliveryOnlyNote");
+
+    function syncDeliveryOptions() {
+      const cart = window.getOrderCartItems();
+      const deliveryOnly = cart.length
+        ? cart.some(item => item.orderCategory === "custom_cake" && sizeRequiresDelivery(item.details?.size))
+        : document.getElementById("orderCategory").value === "custom_cake"
+          && sizeRequiresDelivery(document.getElementById("size").value);
+
+      pickupOption.hidden = deliveryOnly;
+      pickupOption.disabled = deliveryOnly;
+      deliveryOnlyNote.hidden = !deliveryOnly;
+      if (deliveryOnly) deliveryOptionField.value = "delivery";
+      syncDeliveryLocationField();
+    }
 
     function syncDeliveryLocationField() {
       const isDelivery = deliveryOptionField.value === "delivery";
@@ -341,7 +363,10 @@ document.addEventListener('keydown', event => {
         populateSelect(document.getElementById("flavor"), flavorOptions, "Select a flavor");
         populateSelect(document.getElementById("frosting"), frostingOptions, "Select a frosting");
         populateSelect(document.getElementById("filling"), fillingOptions, "Select a filling (optional)", true);
-        populateSelect(document.getElementById("size"), sizeOptions[selectedType] || [], "Select a size");
+        const sizeField = document.getElementById("size");
+        populateSelect(sizeField, sizeOptions[selectedType] || [], "Select a size");
+        renderSizeInfo(sizeField.value);
+        updateClearBoxOptions(sizeField.value);
       });
     
     document.getElementById("size").addEventListener("change", function () {
@@ -509,6 +534,7 @@ document.addEventListener('keydown', event => {
     const labels = {
       heart: "Heart Cake",
       round: "Round Cake",
+      rectangle: "Rectangle Cake",
       tiered: "Tiered Cake"
     };
 
@@ -560,7 +586,7 @@ document.addEventListener('keydown', event => {
         id: editingCartItemId || window.createOrderCartItemId(),
         orderCategory: "custom_cake",
         displayCategory: "Custom Cake",
-        title: `${selectedSize || ""} ${getCakeTypeLabel(cakeType)}`.trim(),
+        title: selectedSize ? `${selectedSize} Cake` : getCakeTypeLabel(cakeType),
         priceEstimate: priceEstimateHtml,
         priceEstimateText: htmlToText(priceEstimateHtml),
         requiredLeadDays: cakeType === "tiered" ? getTieredLeadTimeDays(selectedSize) : 7,
@@ -788,6 +814,14 @@ document.addEventListener('keydown', event => {
       return;
     }
 
+    syncDeliveryOptions();
+    if (!deliveryLocationField.checkValidity()) {
+      currentStep = 1;
+      showStep(currentStep);
+      deliveryLocationField.reportValidity();
+      return;
+    }
+
     const form = e.target;
     const formData = new FormData(form);
     const cartItems = window.getOrderCartItems();
@@ -924,7 +958,7 @@ document.addEventListener('keydown', event => {
       }
 
       form.reset();
-      syncDeliveryLocationField();
+      syncDeliveryOptions();
 
       preservedSize = "";
       preservedFlavor = "";

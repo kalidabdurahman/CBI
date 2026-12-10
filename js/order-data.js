@@ -57,7 +57,18 @@ const tastingFrostingOptions = [
   "Chocolate Buttercream"
 ];
 
+const rectangleSizes = {
+  '8″ × 5″ Rectangle':  { price: "$130", serves: "Feeds 12–20" },
+  '12″ × 5″ Rectangle': { price: "$180", serves: "Feeds 20–25" },
+  '16″ × 5″ Rectangle': { price: "$200", serves: "Feeds 30–35" },
+  '18″ × 5″ Rectangle': { price: "$220", serves: "Feeds 45–55", deliveryOnly: true },
+  '20″ × 5″ Rectangle': { price: "$250", serves: "Feeds 55–65", deliveryOnly: true },
+  '24″ × 5″ Rectangle': { price: "$280", serves: "Feeds 65–75", deliveryOnly: true },
+  '28″ × 5″ Rectangle': { price: "$320", serves: "Feeds 75–85", deliveryOnly: true }
+};
+
 const sizeOptions = {
+  rectangle: Object.keys(rectangleSizes),
   heart: ["4\" Heart", "6\" Heart", "8\" Heart"],
   round: ["4\" Round", "6\" Round", "8\" Round", "10\" Round", "12\" Round"],
   tiered: [
@@ -71,6 +82,7 @@ const sizeOptions = {
 };
 
 const sizeDetails = {
+  ...rectangleSizes,
   '4" Heart': { price: "$50", serves: "Feeds 2–4" },
   '6" Heart': { price: "$110", serves: "Feeds 13–19" },
   '8" Heart': { price: "$160", serves: "Feeds 25–30" },
@@ -149,3 +161,7 @@ const threeTierTieredSizes = [
   '4" + 6" + 8" Tiered',
   '6" + 8" + 10" Tiered'
 ];
+
+function sizeRequiresDelivery(size) {
+  return threeTierTieredSizes.includes(size) || rectangleSizes[size]?.deliveryOnly === true;
+}

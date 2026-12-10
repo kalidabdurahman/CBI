@@ -70,6 +70,7 @@ function getLeadTimeText(days) {
 
 function sizePriceRangeHTML(sizeKey) {
   const { price, serves } = sizeDetails[sizeKey];     // price like "$100"
+  if (rectangleSizes[sizeKey]) return `${price} – <em>${serves}</em>`;
   const base = parseInt(price.replace(/[^0-9]/g, ""), 10);
   const max  = base + 30;
   return `~$${base}–$${max} – <em>${serves}</em>`;

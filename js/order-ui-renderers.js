@@ -51,6 +51,7 @@ function renderSizeInfo(sizeKey) {
 
   if (sizeDetails[sizeKey]) {
     bar.innerHTML = sizePriceRangeHTML(sizeKey);
+    if (sizeRequiresDelivery(sizeKey)) bar.append(" · Delivery required");
     row.style.display = "block";
   } else {
     bar.innerHTML = "";

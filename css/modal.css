@@ -122,3 +122,17 @@
     font-size: 2rem;
   }
 }
+
+.policy-prompt {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-ui);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.policy-prompt a,
+.compact-note [data-order-policies] {
+  color: var(--color-plum);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

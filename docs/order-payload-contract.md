@@ -37,7 +37,7 @@ Applies when `orderCategory` is `custom_cake`.
 
 | Field name | Source | Notes |
 | --- | --- | --- |
-| `cakeType` | `#cakeType` | Current values are `heart`, `round`, and `tiered`. |
+| `cakeType` | `#cakeType` | Current values are `heart`, `round`, `rectangle`, and `tiered`. |
 | `size` | `#size` | Dynamically populated from the selected cake type. |
 | `flavor` | `#flavor` | Dynamically populated. |
 | `frosting` | `#frosting` | Dynamically populated. |
